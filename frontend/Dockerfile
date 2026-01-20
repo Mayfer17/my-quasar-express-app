@@ -1,37 +1,32 @@
-# Stage 1: Build
-FROM node:20-alpine AS builder
+# # Stage 1: Build Quasar SPA
+# FROM node:20-alpine AS builder
 
 
-WORKDIR /app
+# WORKDIR /app
 
+# # Copy package files และ install dependencies
+# COPY package*.json ./
+# RUN npm ci --legacy-peer-deps
 
-COPY package*.json ./
-RUN npm ci
+# # Copy source code
+# COPY . .
 
+# # Build Quasar (สำหรับ SPA)
+# RUN npm run build
 
-COPY . .
+# # Stage 2: Production (Nginx serve static files)
+# FROM nginx:1.27-alpine
 
+# # Copy build artifacts จาก stage 1
+# COPY --from=builder /app/dist/spa /usr/share/nginx/html
 
-# Stage 2: Production
-FROM node:20-alpine
+# # Expose port
+# EXPOSE 80
 
-
-WORKDIR /app
-
-
-COPY --from=builder /app /app
-
-
-# สร้าง logs dir
-RUN mkdir -p logs
-
-
-# Healthcheck (เพิ่มความซับซ้อน: เช็คว่า server พร้อม)
-HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
-  CMD wget --quiet --tries=1 --spider http://localhost:3000/api/demo || exit 1
-
-
-EXPOSE 3000
-
-
-CMD ["node", "server.js"]
+# # Run Nginx
+# CMD ["nginx", "-g", "daemon off;"]
+# Dockerfile.frontend
+FROM nginx:alpine
+COPY . /usr/share/nginx/html
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]

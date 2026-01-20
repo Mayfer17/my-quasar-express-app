@@ -1,21 +1,68 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title><%= productName %></title>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 1.2 - Student Information Service</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Lab 1.2 - Student Information Service</h1>
+            <div class="subtitle">การบ้านส่งชื่อ นามสกุล รหัสนักศึกษา โดยใช้ Service.js</div>
+            <div id="status" class="status">กำลังตรวจสอบการเชื่อมต่อ...</div>
+        </header>
 
-    <meta charset="utf-8">
-    <meta name="description" content="<%= productDescription %>">
-    <meta name="format-detection" content="telephone=no">
-    <meta name="msapplication-tap-highlight" content="no">
-    <meta name="viewport" content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width<% if (ctx.mode.cordova || ctx.mode.capacitor) { %>, viewport-fit=cover<% } %>">
+        <main>
+            <div class="dashboard">
+                <section class="section">
+                    <h2>ข้อมูลจาก Backend Service</h2>
+                    <div class="grid-container">
+                        <div id="student-info" class="grid-item">
+                            <div class="loading-placeholder">
+                                <div class="spinner"></div>
+                                <p>กำลังโหลดข้อมูลนักศึกษา...</p>
+                            </div>
+                        </div>
+                        <div id="datetime-info" class="grid-item">
+                            <div class="loading-placeholder">
+                                <div class="spinner"></div>
+                                <p>กำลังโหลดวันที่และเวลา...</p>
+                            </div>
+                        </div>
+                        <div id="system-info" class="grid-item">
+                            <div class="loading-placeholder">
+                                <div class="spinner"></div>
+                                <p>กำลังโหลดข้อมูลระบบ...</p>
+                            </div>
+                        </div>
+                        <div id="all-info" class="grid-item">
+                            <div class="loading-placeholder">
+                                <div class="spinner"></div>
+                                <p>กำลังโหลดข้อมูลทั้งหมด...</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
 
-    <link rel="icon" type="image/png" sizes="128x128" href="icons/favicon-128x128.png">
-    <link rel="icon" type="image/png" sizes="96x96" href="icons/favicon-96x96.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png">
-    <link rel="icon" type="image/ico" href="favicon.ico">
-  </head>
-  <body>
-    <!-- quasar:entry-point -->
-  </body>
+        <footer>
+            <div class="footer-content">
+                <p>สร้างโดย: เมธาวี จันสม | รหัสนักศึกษา: 6604101372</p>
+                <p>วิชา: การพัฒนาแอพพลิเคชันบนคลาวด์ | Lab 1.2</p>
+            </div>
+        </footer>
+    </div>
+
+    <div id="loading" class="loading-overlay">
+        <div class="loading-content">
+            <div class="spinner-large"></div>
+            <p>กำลังเชื่อมต่อกับ Backend Service...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
 </html>

@@ -1,17 +1,33 @@
 {
-  "name": "backend",
+  "name": "express-backend",
   "version": "1.0.0",
-  "main": "index.js",
+  "description": "Express Backend API for Quasar Full-Stack",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "docker:build": "docker build -t express-backend .",
+    "docker:run": "docker run -p 3000:3000 express-backend",
+    "lint": "eslint ."
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
+  "keywords": [
+    "express",
+    "api",
+    "docker",
+    "fullstack"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
   "dependencies": {
     "cors": "^2.8.5",
-    "dotenv": "^17.2.3",
-    "express": "^5.2.1"
+    "dotenv": "^16.6.1",
+    "express": "^4.22.1",
+    "helmet": "^7.0.0",
+    "morgan": "^1.10.0",
+    "winston": "^3.10.0"
+  },
+  "devDependencies": {
+    "eslint": "^8.50.0",
+    "nodemon": "^3.0.1"
   }
 }
